@@ -149,7 +149,7 @@ const T={
   acougue:{nome:'Açougue',selo:'OFERTA DA CARNE',g1:'#A3161B',g2:'#3E0406',glow:'#FF4A3A',word:'CARNE',bottom:'#0A0A0A',box:'rgba(92,10,13,.95)',price:'#FDF757',ink:'#FFFFFF',foot:'#FFFFFF',sw:'#7A0A0E'},
   hortifruti:{nome:'Hortifrúti',selo:'FEIRA DO HORTIFRÚTI',g1:'#9FD640',g2:'#2E6A15',glow:'#C9FF55',word:'FRESCO',bottom:'#0F3A0B',box:'rgba(30,85,20,.95)',price:'#FDF757',ink:'#FFFFFF',foot:'#FFFFFF',sw:'#7CC242'},
   padaria:{nome:'Padaria',selo:'OFERTA DA PADARIA',g1:'#F6E7C8',g2:'#C79C5E',glow:'#FFF7E2',word:'PADARIA',bottom:'#FFFFFF',box:'rgba(98,60,28,.96)',price:'#FFE27A',ink:'#FFFFFF',foot:'#5A3318',sw:'#E8D2A6',top:'#5A3318'},
-  mercearia:{nome:'Mercearia',selo:'OFERTA DA MERCEARIA',g1:'#4E3EA6',g2:'#1B1450',glow:'#FF2B2B',word:'MERCEARIA',bottom:'#0A0A0A',box:'rgba(230,0,0,.96)',price:'#FDF757',ink:'#FFFFFF',foot:'#FFFFFF',sw:'#FF0000'},
+  mercearia:{nome:'Mercearia',selo:'OFERTA DA MERCEARIA',g1:'#FF2424',g2:'#C80000',glow:'#FF7A7A',word:'MERCEARIA',bottom:'#FFFFFF',box:'rgba(49,37,109,.97)',price:'#FFFFFF',ink:'#FFFFFF',foot:'#31256D',sw:'#FF0000',seal:'red'},
   oferta:{nome:'Oferta geral',selo:'SALDÃO DE OFERTAS',g1:'#FF2E2E',g2:'#A80000',glow:'#FFD54A',word:'OFERTA',bottom:'#31256D',box:'rgba(49,37,109,.96)',price:'#FDF757',ink:'#FFFFFF',foot:'#FFFFFF',sw:'#31256D'}
 };
 const FMT={story:{nome:'Story / Status',w:1080,h:1920,ex:1},feed:{nome:'Post (feed)',w:1080,h:1350,ex:1},a4:{nome:'Cartaz (imprimir)',w:1240,h:1754,ex:2}};
@@ -311,7 +311,7 @@ function render(cv,W,H){
   if(st.vmode==='data'&&st.val){const [y,m,dd]=st.val.split('-');tb='até '+dd+'/'+m+'/'+y}
   if(st.vmode==='estoque'){ta='Enquanto durarem';tb='os estoques!'}
   topo(c,W,th,ta,tb);
-  seal(c,st.selo,W*0.685,W*0.25,W*0.54,W*0.42);
+  seal(c,st.selo,W*0.685,W*0.25,W*0.54,W*0.42,th.seal);
   const n=st.n,rw=W*0.92,rh=y1-y0,cols=(rw/rh>1.2&&n>1)?n:1,rows=cols===1?n:1,gap=W*0.03;
   const cw=(rw-gap*(cols-1))/cols,ch=(rh-gap*(rows-1))/rows;
   for(let i=0;i<n;i++)slot(c,st.p[i],W*0.04+(i%cols)*(cw+gap),y0+Math.floor(i/cols)*(ch+gap),cw,ch,th,W);
