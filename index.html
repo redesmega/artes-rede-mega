@@ -88,7 +88,7 @@ textarea{width:100%;font:inherit;font-size:16px;padding:8px 10px;border:1px soli
   <div class="step"><h2>5. Validade e loja</h2>
     <label for="vmode">Validade</label><select id="vmode"><option value="hoje">Somente hoje</option><option value="data">Até uma data</option><option value="estoque">Enquanto durarem os estoques</option></select>
     <div id="vdata"><label for="val">Válida até</label><input type="date" id="val"></div>
-    <label for="loja">Loja (deixe em branco se vale para todas)</label><input id="loja" maxlength="30" placeholder="Ex.: Loja Centro" autocomplete="off">
+    <label for="loja">Loja (deixe em branco se vale para todas)</label><input id="loja" maxlength="30" placeholder="Ex.: Marista" autocomplete="off">
   </div>
 </section>
 <section class="panel" id="formVaga" hidden aria-label="Dados da vaga">
@@ -293,7 +293,7 @@ function slot(c,p,x,y,w,h,th,W){
 
 /* ---------- rodapé ---------- */
 function rodape(c,W,H,y0,th){
-  const fh=H-y0,main=st.loja.trim()?'Oferta Válida somente na '+st.loja.trim():'Oferta Válida em Todas as Unidades';
+  const fh=H-y0,main=st.loja.trim()?'Oferta Válida somente no '+st.loja.trim():'Oferta Válida em Todas as Unidades';
   let r=wrap(c,main,W*0.9,fh*0.4,W*0.058,700,1,1.05);if(r.s<W*0.04)r=wrap(c,main,W*0.86,fh*0.62,W*0.05,700,2,1.05);
   const small='Imagens meramente ilustrativas. Enquanto durarem os estoques.',ss=Math.max(W*0.017,r.s*0.32);
   const bh=r.lines.length*r.s*1.05+ss*1.6;let yy=y0+(fh-bh)/2;
