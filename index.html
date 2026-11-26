@@ -150,7 +150,8 @@ const T={
   hortifruti:{nome:'Hortifrúti',selo:'FEIRA DO HORTIFRÚTI',g1:'#9FD640',g2:'#2E6A15',glow:'#C9FF55',word:'FRESCO',bottom:'#0F3A0B',box:'rgba(30,85,20,.95)',price:'#FDF757',ink:'#FFFFFF',foot:'#FFFFFF',sw:'#7CC242'},
   padaria:{nome:'Padaria',selo:'OFERTA DA PADARIA',g1:'#F6E7C8',g2:'#C79C5E',glow:'#FFF7E2',word:'PADARIA',bottom:'#FFFFFF',box:'rgba(98,60,28,.96)',price:'#FFE27A',ink:'#FFFFFF',foot:'#5A3318',sw:'#E8D2A6',top:'#5A3318'},
   mercearia:{nome:'Mercearia',selo:'OFERTA DA MERCEARIA',g1:'#FF2424',g2:'#C80000',glow:'#FF7A7A',word:'MERCEARIA',bottom:'#FFFFFF',box:'rgba(49,37,109,.97)',price:'#FFFFFF',ink:'#FFFFFF',foot:'#31256D',sw:'#FF0000',seal:'red'},
-  oferta:{nome:'Oferta geral',selo:'SALDÃO DE OFERTAS',g1:'#FF2E2E',g2:'#A80000',glow:'#FFD54A',word:'OFERTA',bottom:'#31256D',box:'rgba(49,37,109,.96)',price:'#FDF757',ink:'#FFFFFF',foot:'#FFFFFF',sw:'#31256D'}
+  oferta:{nome:'Oferta geral',selo:'SALDÃO DE OFERTAS',g1:'#FF2E2E',g2:'#A80000',glow:'#FFD54A',word:'OFERTA',bottom:'#31256D',box:'rgba(49,37,109,.96)',price:'#FDF757',ink:'#FFFFFF',foot:'#FFFFFF',sw:'#31256D'},
+  blackfriday:{nome:'Black Friday',selo:'BLACK FRIDAY',g1:'#2B2B2B',g2:'#030303',glow:'#FFC400',word:'BLACK',bottom:'#000000',box:'rgba(255,198,0,.98)',price:'#000000',ink:'#000000',foot:'#FFC400',sw:'#000000'}
 };
 const FMT={story:{nome:'Story / Status',w:1080,h:1920,ex:1},feed:{nome:'Post (feed)',w:1080,h:1350,ex:1},a4:{nome:'Cartaz (imprimir)',w:1240,h:1754,ex:2}};
 const UN={kg:'KG',un:'UND',pct:'PCT',bandeja:'BANDEJA',L:'LITRO','dúzia':'DÚZIA','maço':'MAÇO',cx:'CX','100g':'100G'};
@@ -178,7 +179,7 @@ function wrap(c,text,maxW,maxH,maxS,weight,maxLines,lh,fam){
   return{lines:words.length?[words.join(' ')]:[],s:6};
 }
 function parsePreco(v){const t=String(v||'').replace(/[^\d.,]/g,'');if(!/\d/.test(t))return null;const m=t.match(/^(.*?)[.,](\d{1,2})$/);let i,c;
-  if(m){i=m[1].replace(/[.,]/g,'')||'0';c=m[2].padEnd(2,'0')}else{i=t.replace(/[.,]/g,'');c='00'}return{i:String(parseInt(i,10)||0),c}}
+  if(m){i=m[1].replace(/[.,]/g,'')||'0';c=m[2].padEnd(2,'0')}else{i=t.replace(/[.,]/g,'');c='00'}return{i:String(parseInt(i,10)||0).replace(/\B(?=(\d{3})+(?!\d))/g,'.'),c}}
 const alphaCache=new WeakMap();
 function hasAlpha(img){if(alphaCache.has(img))return alphaCache.get(img);let r=false;try{const k=document.createElement('canvas');k.width=k.height=24;const x=k.getContext('2d');x.drawImage(img,0,0,24,24);const d=x.getImageData(0,0,24,24).data;for(const [px,py] of [[0,0],[23,0],[0,23],[23,23],[12,0],[0,12]]){if(d[(py*24+px)*4+3]<240){r=true;break}}}catch(e){}alphaCache.set(img,r);return r}
 
