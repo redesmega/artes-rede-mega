@@ -110,7 +110,7 @@ textarea{width:100%;font:inherit;font-size:16px;padding:8px 10px;border:1px soli
   <div class="actions">
     <button class="btn main" id="bPng" type="button">Baixar imagem</button>
     <button class="btn alt" id="bPdf" type="button">Baixar PDF para imprimir</button>
-    <select id="paper" aria-label="Tamanho do papel"><option value="a4">Papel A4</option><option value="a3">Papel A3</option></select>
+    <select id="paper" aria-label="Tamanho do papel"><option value="a4">Papel A4</option><option value="a3">Papel A3</option><option value="a1">Papel A1 (grande)</option></select>
   </div>
   <div id="status" role="status"></div>
   <div class="warn">Confira o preço no sistema antes de imprimir ou postar.</div>
@@ -483,7 +483,7 @@ let dl=null;
 const inFrame=(()=>{try{return window.self!==window.top}catch(e){return true}})();
 function slug(s){return String(s||'produto').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')||'produto'}
 const fname=ext=>(mode==='vaga'?'vaga-'+slug(vt.cargo)+'-'+vt.fmt:'oferta-'+st.setor+'-'+slug(st.p[0].nome)+'-'+st.fmt)+'.'+ext;
-function big(){const f=FMT[curFmt()],c=document.createElement('canvas');(mode==='vaga'?renderVaga:render)(c,f.w*f.ex,f.h*f.ex);return c}
+function big(m){const f=FMT[curFmt()],k=f.ex*(m||1),c=document.createElement('canvas');(mode==='vaga'?renderVaga:render)(c,f.w*k,f.h*k);return c}
 async function save(blob,name,isImg){
   if(dl){try{await dl.save({filename:name,data:blob});say('Pronto! Arquivo salvo: '+name);return}
     catch(e){const code=e&&e.code;if(code==='declined'){say('Download cancelado.');return}if(code==='rate_limited'){say('Aguarde um instante e tente de novo.');return}}}
@@ -494,10 +494,10 @@ async function save(blob,name,isImg){
 $('bPng').addEventListener('click',()=>{say('Gerando…');const c=big();c.toBlob(b=>{if(b)save(b,fname('png'),true);else say('Não foi possível gerar a imagem.')},'image/png')});
 $('bPdf').addEventListener('click',()=>{
   if(!window.jspdf){say('O gerador de PDF não carregou. Use "Baixar imagem" e imprima a imagem.');return}
-  say('Gerando PDF…');const c=big(),paper=$('paper').value,dims=paper==='a3'?[297,420]:[210,297];
+  say('Gerando PDF…');const paper=$('paper').value,dims={a4:[210,297],a3:[297,420],a1:[594,841]}[paper]||[210,297],c=big(paper==='a1'?2:1);
   const doc=new window.jspdf.jsPDF({unit:'mm',format:paper,orientation:'portrait'});
-  doc.addImage(c.toDataURL('image/jpeg',0.93),'JPEG',0,0,dims[0],dims[1]);
-  save(new Blob([doc.output('arraybuffer')],{type:'application/pdf'}),fname('pdf').replace('.pdf','-'+paper+'.pdf'),false);
+  doc.addImage(c.toDataURL('image/jpeg',paper==='a1'?0.9:0.93),'JPEG',0,0,dims[0],dims[1]);
+  save(new Blob([doc.output('arraybuffer')],{type:'application/pdf'}),fname('pdf').replace('-a4.pdf','-'+paper+'.pdf'),false);
 });
 $('mclose').addEventListener('click',()=>$('modal').classList.remove('open'));
 $('modal').addEventListener('click',e=>{if(e.target.id==='modal')$('modal').classList.remove('open')});
