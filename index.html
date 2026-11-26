@@ -33,6 +33,7 @@ main{display:grid;grid-template-columns:minmax(0,430px) minmax(0,1fr);gap:24px;p
 label{display:block;font-size:14px;color:var(--muted);margin:8px 0 2px}
 input,select{width:100%;min-height:44px;font:inherit;font-size:16px;padding:6px 10px;border:1px solid var(--line);border-radius:10px;background:var(--field);color:var(--ink)}
 input[type=file]{padding:8px 6px}
+textarea{width:100%;font:inherit;font-size:16px;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:var(--field);color:var(--ink);resize:vertical;line-height:1.35}
 .row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,130px);gap:8px}
 .photo{display:flex;gap:8px;align-items:center}
 .photo button{min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--field);color:var(--ink);font:inherit;padding:0 12px;cursor:pointer;flex:none}
@@ -57,7 +58,7 @@ input[type=file]{padding:8px 6px}
 .tab{min-height:44px;padding:6px 16px;border-radius:12px;border:2px solid var(--line);background:var(--panel);color:var(--ink);font:inherit;font-weight:800;cursor:pointer}
 .tab[aria-pressed=true]{border-color:var(--blue);background:var(--blue);color:#fff}
 #banco{display:grid;grid-template-columns:minmax(0,430px) minmax(0,1fr);gap:24px;padding:20px max(4vw,16px) 40px;max-width:1320px;margin:0 auto;align-items:start}
-#banco[hidden],main[hidden]{display:none}
+#banco[hidden],main[hidden],.panel[hidden]{display:none}
 #banco h2{font-size:20px;margin:0 0 6px;line-height:1.2}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:12px;margin-top:10px}
 .ph{border:1px solid var(--line);border-radius:12px;padding:8px;text-align:center;font-size:14px;line-height:1.25;background:repeating-conic-gradient(light-dark(#eee,#2a2738) 0 25%,transparent 0 50%) 0 0/16px 16px}
@@ -75,10 +76,10 @@ input[type=file]{padding:8px 6px}
 </style>
 </head>
 <body>
-<header class="top"><img id="hlogo" alt="Rede Mega"><div><h1>Artes de Oferta</h1><p>Escolha o setor, preencha e baixe a arte pronta.</p></div></header>
-<nav class="tabs" id="tabs" hidden aria-label="Abas"><button type="button" class="tab" data-t="arte" aria-pressed="true">Criar arte</button><button type="button" class="tab" data-t="banco" aria-pressed="false">Banco de fotos</button></nav>
+<header class="top"><img id="hlogo" alt="Rede Mega"><div><h1>Artes Rede Mega</h1><p>Ofertas e vagas no padrão da rede. Preencha e baixe pronto.</p></div></header>
+<nav class="tabs" id="tabs" aria-label="Abas"><button type="button" class="tab" data-t="oferta" aria-pressed="true">Ofertas</button><button type="button" class="tab" data-t="vaga" aria-pressed="false">Vagas</button><button type="button" class="tab" data-t="banco" id="tabBanco" aria-pressed="false" hidden>Banco de fotos</button></nav>
 <main id="arte">
-<section class="panel" aria-label="Dados da arte">
+<section class="panel" id="formOferta" aria-label="Dados da oferta">
   <div class="step"><h2>1. Setor</h2><div class="chips" id="setores"></div>
     <label for="selo">Texto do selo</label><input id="selo" maxlength="28" autocomplete="off"><p class="note">Ex.: OFERTA DA CARNE, SALDÃO DE OFERTAS, FEIRA DO HORTIFRÚTI.</p></div>
   <div class="step"><h2>2. Formato</h2><div class="chips" id="formatos"></div></div>
@@ -88,6 +89,20 @@ input[type=file]{padding:8px 6px}
     <label for="vmode">Validade</label><select id="vmode"><option value="hoje">Somente hoje</option><option value="data">Até uma data</option><option value="estoque">Enquanto durarem os estoques</option></select>
     <div id="vdata"><label for="val">Válida até</label><input type="date" id="val"></div>
     <label for="loja">Loja (deixe em branco se vale para todas)</label><input id="loja" maxlength="30" placeholder="Ex.: Loja Centro" autocomplete="off">
+  </div>
+</section>
+<section class="panel" id="formVaga" hidden aria-label="Dados da vaga">
+  <div class="step"><h2>1. Selo</h2><label for="vselo">Texto do selo</label><input id="vselo" maxlength="28" autocomplete="off"><p class="note">Ex.: ESTAMOS CONTRATANDO, VAGA DE EMPREGO, TRABALHE CONOSCO.</p></div>
+  <div class="step"><h2>2. Formato</h2><div class="chips" id="vformatos"></div></div>
+  <div class="step"><h2>3. Vaga</h2>
+    <label for="vcargo">Cargo</label><input id="vcargo" maxlength="40" placeholder="Ex.: Operador de Caixa" autocomplete="off">
+    <div class="row"><div><label for="vloja">Loja (opcional)</label><input id="vloja" maxlength="30" placeholder="Ex.: Loja Centro" autocomplete="off"></div><div><label for="vqtd">Nº de vagas</label><input id="vqtd" inputmode="numeric" maxlength="3" placeholder="Ex.: 3" autocomplete="off"></div></div>
+    <label for="vreq">Requisitos (um por linha)</label><textarea id="vreq" rows="5"></textarea>
+    <label for="vben">Benefícios (opcional, um por linha)</label><textarea id="vben" rows="3"></textarea>
+  </div>
+  <div class="step"><h2>4. Como se candidatar</h2>
+    <label for="vmodo">Forma</label><select id="vmodo"><option value="whats">WhatsApp</option><option value="email">E-mail</option><option value="loja">Entregar currículo na loja</option><option value="outro">Outro</option></select>
+    <label for="vcont" id="vcontl">Número do WhatsApp</label><input id="vcont" maxlength="60" autocomplete="off">
   </div>
 </section>
 <section class="preview" aria-label="Pré-visualização">
@@ -193,9 +208,10 @@ function sealLines(text){
 }
 function metal(c,y,s,m){const g=c.createLinearGradient(0,y-s*0.75,0,y+s*0.05);
   if(m==='silver'){g.addColorStop(0,'#FFFFFF');g.addColorStop(0.45,'#E4E8EC');g.addColorStop(0.55,'#A9B1BA');g.addColorStop(1,'#F2F4F6')}
+  else if(m==='red'){g.addColorStop(0,'#FFB3B3');g.addColorStop(0.45,'#FF2A2A');g.addColorStop(0.58,'#B00000');g.addColorStop(1,'#FF5A5A')}
   else{g.addColorStop(0,'#FFF6B8');g.addColorStop(0.45,'#F8C93A');g.addColorStop(0.58,'#C98A0E');g.addColorStop(1,'#FFE07A')}return g}
-function seal(c,text,cx,cy,w,h){
-  const L=sealLines(text);if(!L.length)return;
+function seal(c,text,cx,cy,w,h,alt){
+  const L=sealLines(text).map(l=>alt&&l.m==='gold'?{...l,m:alt}:l);if(!L.length)return;
   const R=Math.min(w,h)*0.5;
   c.save();const dg=c.createRadialGradient(cx-R*0.2,cy-R*0.3,R*0.1,cx,cy,R);dg.addColorStop(0,'#3a3a3a');dg.addColorStop(1,'#0b0b0b');
   c.shadowColor='rgba(0,0,0,.45)';c.shadowBlur=R*0.12;c.shadowOffsetY=R*0.05;c.fillStyle=dg;c.beginPath();c.arc(cx,cy,R,0,Math.PI*2);c.fill();c.restore();
@@ -207,7 +223,7 @@ function seal(c,text,cx,cy,w,h){
   c.textAlign='center';c.textBaseline='alphabetic';c.lineJoin='round';
   for(const l of L){const s=base*l.sz,by=y+s*0.8,dep=Math.max(2,s*0.09);c.font=fo(400,s,SF);
     c.strokeStyle='#121212';c.lineWidth=s*0.17;for(let d=0;d<=dep;d+=Math.max(1,dep/6))c.strokeText(l.t,cx,by+d);
-    c.fillStyle=l.m==='silver'?'#5d646c':'#7a4b05';for(let d=dep;d>0;d-=Math.max(1,dep/8))c.fillText(l.t,cx,by+d);
+    c.fillStyle=l.m==='silver'?'#5d646c':l.m==='red'?'#5a0000':'#7a4b05';for(let d=dep;d>0;d-=Math.max(1,dep/8))c.fillText(l.t,cx,by+d);
     c.fillStyle=metal(c,by,s,l.m);c.fillText(l.t,cx,by);
     c.save();c.globalAlpha=0.35;c.strokeStyle='#fff';c.lineWidth=Math.max(1,s*0.018);c.strokeText(l.t,cx,by-s*0.01);c.restore();
     y+=s*0.86+base*0.04}
@@ -217,15 +233,13 @@ function seal(c,text,cx,cy,w,h){
 function calendar(c,x,y,s,col){c.save();c.strokeStyle=col;c.fillStyle=col;c.lineWidth=s*0.07;rr(c,x,y+s*0.12,s,s*0.82,s*0.1);c.stroke();c.fillRect(x,y+s*0.12,s,s*0.2);
   for(const rx of[0.25,0.75]){c.fillRect(x+s*rx-s*0.04,y,s*0.08,s*0.22)}
   for(let r=0;r<3;r++)for(let k=0;k<4;k++)c.fillRect(x+s*(0.12+k*0.21),y+s*(0.42+r*0.16),s*0.12,s*0.09);c.restore()}
-function topo(c,W,th){
+function topo(c,W,th,A,B,icon){
   const d=W*0.27,lx=W*0.06,ly=W*0.065;
   c.save();c.shadowColor='rgba(0,0,0,.3)';c.shadowBlur=d*0.08;c.shadowOffsetY=d*0.03;c.fillStyle='#fff';c.beginPath();c.arc(lx+d/2,ly+d/2,d/2,0,Math.PI*2);c.fill();c.restore();
   if(logo.complete&&logo.naturalWidth)c.drawImage(logo,lx,ly,d,d);
-  let a='Ofertas válidas',b='Somente Hoje!';
-  if(st.vmode==='data'&&st.val){const [y,m,dd]=st.val.split('-');b='até '+dd+'/'+m+'/'+y}
-  if(st.vmode==='estoque'){a='Enquanto durarem';b='os estoques!'}
+  const a=A,b=B;
   const ix=W*0.04,iy=ly+d+W*0.035,is=W*0.07,tx=ix+is+W*0.018,tw=W*0.37-tx;
-  const tc=th.top||'#fff';c.save();if(!th.top){c.shadowColor='rgba(0,0,0,.35)';c.shadowBlur=W*0.006}calendar(c,ix,iy,is,tc);
+  const tc=th.top||'#fff';c.save();if(!th.top){c.shadowColor='rgba(0,0,0,.35)';c.shadowBlur=W*0.006}(icon||calendar)(c,ix,iy,is,tc);
   const r1=wrap(c,a,tw,is*0.5,is*0.48,700,1,1),r2=wrap(c,b,tw,is*0.5,is*0.48,800,1,1),s=Math.min(r1.s,r2.s);
   c.fillStyle=tc;c.textAlign='left';c.textBaseline='alphabetic';c.font=fo(700,s);c.fillText(a,tx,iy+is*0.45);c.font=fo(800,s);c.fillText(b,tx,iy+is*0.45+s*1.02);c.restore();
 }
@@ -293,20 +307,81 @@ function render(cv,W,H){
   const hdr=W*0.5,fh=H*(st.fmt==='feed'?0.12:0.14),y0=hdr-W*0.01,y1=H-fh-W*0.015;
   const yB=y0+(y1-y0)*(st.n===1?0.6:0.5);
   background(c,W,H,th,yB);
-  topo(c,W,th);
+  let ta='Ofertas válidas',tb='Somente Hoje!';
+  if(st.vmode==='data'&&st.val){const [y,m,dd]=st.val.split('-');tb='até '+dd+'/'+m+'/'+y}
+  if(st.vmode==='estoque'){ta='Enquanto durarem';tb='os estoques!'}
+  topo(c,W,th,ta,tb);
   seal(c,st.selo,W*0.685,W*0.25,W*0.54,W*0.42);
   const n=st.n,rw=W*0.92,rh=y1-y0,cols=(rw/rh>1.2&&n>1)?n:1,rows=cols===1?n:1,gap=W*0.03;
   const cw=(rw-gap*(cols-1))/cols,ch=(rh-gap*(rows-1))/rows;
   for(let i=0;i<n;i++)slot(c,st.p[i],W*0.04+(i%cols)*(cw+gap),y0+Math.floor(i/cols)*(ch+gap),cw,ch,th,W);
   rodape(c,W,H,H-fh,th);
 }
+
+/* ---------- vagas ---------- */
+const V={g1:'#FF1F1F',g2:'#A80000',glow:'#FF9A9A',word:'VAGAS',bottom:'#FFFFFF'};
+const vt={selo:'ESTAMOS CONTRATANDO',fmt:'story',cargo:'Operador de Caixa',loja:'',qtd:'',req:'Ensino médio completo\nDisponibilidade de horário\nBoa comunicação e simpatia',ben:'Vale-transporte\nVale-alimentação',modo:'whats',contato:'(00) 00000-0000'};
+try{const s=JSON.parse(localStorage.getItem('megaVaga')||'null');if(s)for(const k in vt)if(typeof s[k]==='string')vt[k]=s[k];if(!FMT[vt.fmt])vt.fmt='story'}catch(e){}
+function persistV(){try{localStorage.setItem('megaVaga',JSON.stringify(vt))}catch(e){}}
+function briefcase(c,x,y,s,col){c.save();c.strokeStyle=col;c.fillStyle=col;c.lineWidth=s*0.08;rr(c,x+s*0.32,y+s*0.08,s*0.36,s*0.24,s*0.06);c.stroke();rr(c,x,y+s*0.26,s,s*0.66,s*0.1);c.fill();c.fillStyle='rgba(0,0,0,.25)';c.fillRect(x,y+s*0.52,s,s*0.06);c.restore()}
+function linesAt(c,text,maxW){const ws=String(text).split(/\s+/).filter(Boolean),L=[];let cur='';for(const w of ws){const t=cur?cur+' '+w:w;if(!cur||c.measureText(t).width<=maxW)cur=t;else{L.push(cur);cur=w}}if(cur)L.push(cur);return L}
+function sections(c,secs,x,y,w,s,draw){
+  let yy=y;const lh=s*1.16,ts=s*1.12;
+  secs.forEach((sec,si)=>{if(!sec.items.length)return;
+    if(si&&yy>y)yy+=s*0.45;
+    if(draw){c.fillStyle='#E00000';c.textAlign='left';c.textBaseline='alphabetic';c.font=fo(800,ts);c.fillText(sec.title,x,yy+ts*0.8)}yy+=ts*1.3;
+    for(const it of sec.items){c.font=fo(600,s);const L=linesAt(c,it,w-s*1.7);
+      if(draw){const cy=yy+s*0.48;c.fillStyle='#E00000';c.beginPath();c.arc(x+s*0.5,cy,s*0.44,0,Math.PI*2);c.fill();
+        c.strokeStyle='#fff';c.lineWidth=s*0.12;c.lineCap='round';c.lineJoin='round';c.beginPath();c.moveTo(x+s*0.29,cy+s*0.01);c.lineTo(x+s*0.45,cy+s*0.17);c.lineTo(x+s*0.73,cy-s*0.16);c.stroke();
+        c.fillStyle='#3A0B0B';c.font=fo(600,s);L.forEach((l,k)=>c.fillText(l,x+s*1.7,yy+s*0.82+k*lh))}
+      yy+=L.length*lh+s*0.32}});
+  return yy-y;
+}
+const lista=t=>String(t||'').split('\n').map(x=>x.trim()).filter(Boolean).slice(0,8);
+function renderVaga(cv,W,H){
+  cv.width=W;cv.height=H;const c=cv.getContext('2d');
+  const hdr=W*0.5,fh=H*(vt.fmt==='feed'?0.15:0.13),yB=H-fh;
+  background(c,W,H,V,yB-W*0.02);
+  topo(c,W,{},'Venha fazer parte','do nosso time!',briefcase);
+  seal(c,vt.selo,W*0.685,W*0.25,W*0.54,W*0.42,'red');
+  const ax=W*0.06,aw=W*0.88,top=hdr+W*0.005,bottom=yB-W*0.07,ah=bottom-top;
+  const pillTxt=[vt.loja.trim(),vt.qtd.trim()?(vt.qtd.trim()+(vt.qtd.trim()==='1'?' vaga':' vagas')):''].filter(Boolean).join('  •  ');
+  const ps=W*0.036,pillH=pillTxt?ps*1.7:0,cs=W*0.038;
+  const cbh=Math.max(ah*0.24,cs*1.4+W*(vt.fmt==='feed'?0.075:0.085)+(pillTxt?pillH+W*0.015:0)+W*0.02);
+  const r=wrap(c,vt.cargo||'Nome da vaga',aw,cbh-cs*1.4-pillH-W*0.015,W*0.115,800,2,1.0);
+  const bh=cs*1.4+r.lines.length*r.s+(pillTxt?pillH+W*0.015:0);let y=top+(cbh-bh)/2;
+  c.textAlign='center';c.textBaseline='alphabetic';c.save();c.shadowColor='rgba(0,0,0,.3)';c.shadowBlur=W*0.01;c.shadowOffsetY=W*0.004;
+  c.fillStyle='rgba(255,255,255,.9)';c.font=fo(700,cs);c.fillText('VAGA PARA',W/2,y+cs*0.85);y+=cs*1.4;
+  c.fillStyle='#fff';c.font=fo(800,r.s);r.lines.forEach(l=>{c.fillText(l,W/2,y+r.s*0.8);y+=r.s});c.restore();
+  if(pillTxt){y+=W*0.015;c.font=fo(800,ps);const pw=c.measureText(pillTxt).width+ps*1.6;c.fillStyle='#fff';rr(c,(W-pw)/2,y,pw,pillH,pillH/2);c.fill();c.fillStyle='#E00000';c.fillText(pillTxt,W/2,y+pillH*0.68)}
+  const cy=top+cbh+W*0.02,ch=bottom-cy;
+  c.save();c.shadowColor='rgba(0,0,0,.28)';c.shadowBlur=W*0.025;c.shadowOffsetY=W*0.01;c.fillStyle='#fff';rr(c,ax,cy,aw,ch,W*0.045);c.fill();c.restore();
+  c.fillStyle='#E00000';rr(c,ax,cy,aw,W*0.018,W*0.009);c.fill();
+  const secs=[{title:'Requisitos',items:lista(vt.req)},{title:'Benefícios',items:lista(vt.ben)}];
+  const p=W*0.055,iw=aw-p*2,ih=ch-p*2;let s=W*0.05;
+  const cols=(aw/ch>2&&secs[1].items.length)?[[secs[0]],[secs[1]]]:[secs],cw=(iw-(cols.length-1)*p)/cols.length;
+  const need=s=>Math.max(...cols.map(g=>sections(c,g,0,0,cw,s,false)));
+  while(s>W*0.018&&need(s)>ih)s*=0.95;
+  const used=need(s);
+  cols.forEach((g,k)=>sections(c,g,ax+p+k*(cw+p),cy+p+Math.max(0,(ih-used)/2),cw,s,true));
+  const ct=(vt.contato||'').trim();
+  const L1={whats:'Envie seu currículo pelo WhatsApp',email:'Envie seu currículo para',loja:'Entregue seu currículo na loja',outro:'Como se candidatar'}[vt.modo]||'Como se candidatar';
+  const l2=ct||(vt.modo==='loja'?'Procure a gerência':'');
+  const fy=yB+W*0.005,fH=H-fy,s1=Math.min(W*0.042,fH*0.24);
+  const r2=wrap(c,l2,W*0.86,fH*0.42,W*0.075,800,1,1);
+  const tot=s1*1.25+(l2?r2.s:0);let yy=fy+(fH-tot)/2;
+  c.textAlign='center';c.fillStyle='#3A0B0B';c.font=fo(700,s1);c.fillText(L1,W/2,yy+s1*0.85);yy+=s1*1.25;
+  if(l2){c.fillStyle='#E00000';c.font=fo(800,r2.s);c.fillText(r2.lines[0]||'',W/2,yy+r2.s*0.8)}
+}
+let mode='oferta';
 const cv=$('cv');let raf=0;
-function draw(){cancelAnimationFrame(raf);raf=requestAnimationFrame(()=>{const f=FMT[st.fmt];render(cv,f.w,f.h)})}
+const curFmt=()=>mode==='vaga'?vt.fmt:st.fmt;
+function draw(){cancelAnimationFrame(raf);raf=requestAnimationFrame(()=>{const f=FMT[curFmt()];(mode==='vaga'?renderVaga:render)(cv,f.w,f.h)})}
 
 /* ---------- formulário ---------- */
 function chips(el,items,cur,onPick){el.innerHTML=items.map(([k,label,sw])=>'<button type="button" class="chip" data-k="'+k+'" aria-pressed="'+(String(k)===String(cur))+'">'+(sw?'<span class="sw" style="background:'+sw+'"></span>':'')+label+'</button>').join('');
   el.onclick=e=>{const b=e.target.closest('.chip');if(!b)return;el.querySelectorAll('.chip').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));onPick(b.dataset.k)}}
-function sync(){for(let i=0;i<3;i++)$('pb'+i).hidden=i>=st.n;const a4=st.fmt==='a4';$('bPdf').hidden=!a4;$('paper').hidden=!a4;$('vdata').hidden=st.vmode!=='data';persist();draw()}
+function sync(){for(let i=0;i<3;i++)$('pb'+i).hidden=i>=st.n;const a4=curFmt()==='a4';$('bPdf').hidden=!a4;$('paper').hidden=!a4;$('vdata').hidden=st.vmode!=='data';persist();draw()}
 chips($('setores'),Object.entries(T).map(([k,t])=>[k,t.nome,t.sw]),st.setor,k=>{st.setor=k;st.selo=T[k].selo;$('selo').value=st.selo;sync()});
 chips($('formatos'),Object.entries(FMT).map(([k,f])=>[k,f.nome]),st.fmt,k=>{st.fmt=k;sync()});
 chips($('qtds'),[[1,'1 produto'],[2,'2 produtos'],[3,'3 produtos']],st.n,k=>{st.n=+k;sync()});
@@ -324,6 +399,11 @@ $('prods').addEventListener('click',async e=>{const c=e.target.closest('[data-cu
   if(c){const i=+c.dataset.cut,p=st.p[i];if(!p.file){say('Escolha a foto do produto '+(i+1)+' primeiro.');return}
     c.disabled=true;try{const r=await cutout(p.file,say);p.img=r.img;p.file=r.blob;say('Fundo removido!');draw()}catch(err){say('Não consegui tirar o fundo dessa foto.')}finally{c.disabled=false}return}
   const b=e.target.closest('[data-x]');if(!b)return;const i=+b.dataset.x;st.p[i].img=null;st.p[i].file=null;$('f'+i).value='';draw()});
+chips($('vformatos'),Object.entries(FMT).map(([k,f])=>[k,f.nome]),vt.fmt,k=>{vt.fmt=k;persistV();sync()});
+const vmap={vselo:'selo',vcargo:'cargo',vloja:'loja',vqtd:'qtd',vreq:'req',vben:'ben',vcont:'contato'};
+for(const [id,k] of Object.entries(vmap)){$(id).value=vt[k];$(id).addEventListener('input',e=>{vt[k]=e.target.value;persistV();draw()})}
+const vlabel=()=>{$('vcontl').textContent={whats:'Número do WhatsApp',email:'E-mail',loja:'Endereço ou observação (opcional)',outro:'Texto'}[vt.modo]||'Contato'};
+$('vmodo').value=vt.modo;vlabel();$('vmodo').addEventListener('change',e=>{vt.modo=e.target.value;vlabel();persistV();draw()});
 $('selo').value=st.selo;$('selo').addEventListener('input',e=>{st.selo=e.target.value;persist();draw()});
 $('vmode').value=st.vmode;$('vmode').addEventListener('change',e=>{st.vmode=e.target.value;sync()});
 $('val').value=st.val;$('val').addEventListener('input',e=>{st.val=e.target.value;persist();draw()});
@@ -369,7 +449,7 @@ $('bq').addEventListener('input',renderLib);
 fetch('fotos/index.json',{cache:'no-store'}).then(r=>r.ok?r.json():[]).then(j=>{LIB=(Array.isArray(j)?j:[]).filter(e=>e&&typeof e.nome==='string'&&/^[a-z0-9-]+\.png$/.test(String(e.arquivo)));for(let i=0;i<3;i++)matchLib(i);renderLib();draw()}).catch(()=>renderLib());
 let assets=null,db=null;
 const bs=m=>{$('bstat').textContent=m};
-$('tabs').addEventListener('click',e=>{const b=e.target.closest('.tab');if(!b)return;$('tabs').querySelectorAll('.tab').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));const banco=b.dataset.t==='banco';$('banco').hidden=!banco;$('arte').hidden=banco});
+$('tabs').addEventListener('click',e=>{const b=e.target.closest('.tab');if(!b)return;$('tabs').querySelectorAll('.tab').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));const t=b.dataset.t,banco=t==='banco';$('banco').hidden=!banco;$('arte').hidden=banco;if(!banco){mode=t;$('formOferta').hidden=t!=='oferta';$('formVaga').hidden=t!=='vaga';say('');sync()}});
 function watchPend(){
   const tm=setTimeout(()=>{$('pendnote').textContent='Não consegui carregar a lista agora.'},10000);
   db.collection('fotos').where('status','==','pendente').onSnapshot(snap=>{clearTimeout(tm);const g=$('pend');g.textContent='';
@@ -379,7 +459,7 @@ function watchPend(){
       const s=document.createElement('span');s.textContent=String(v.nome||'');const b=document.createElement('button');b.type='button';b.textContent='Cancelar';
       b.onclick=async()=>{b.disabled=true;try{await db.doc('fotos/'+d.id).delete();if(assets&&id)await assets.delete(id).catch(()=>{})}catch(e){b.disabled=false}};
       el.append(s,b);g.append(el)})},()=>{clearTimeout(tm);$('pendnote').textContent='Não consegui carregar a lista agora.'})}
-(async()=>{try{return;assets=await window.claude.use('assets');if(!assets)return;db=await window.claude.use('db');$('tabs').hidden=false;if(db)watchPend()}catch(e){}})();
+(async()=>{try{return;assets=await window.claude.use('assets');if(!assets)return;db=await window.claude.use('db');$('tabBanco').hidden=false;if(db)watchPend()}catch(e){}})();
 let bBlob=null,bCut=false;
 $('bf').addEventListener('change',()=>{const f=$('bf').files&&$('bf').files[0];bBlob=f||null;bCut=false;$('bdl').hidden=true;$('bcut').disabled=!f;$('bbox').hidden=!f;if(f)$('bprev').src=URL.createObjectURL(f)});
 $('bcut').addEventListener('click',async()=>{if(!bBlob)return;$('bcut').disabled=true;
@@ -401,8 +481,8 @@ let dl=null;
 (async()=>{try{if(window.claude&&window.claude.use)dl=await window.claude.use('downloads')}catch(e){dl=null}})();
 const inFrame=(()=>{try{return window.self!==window.top}catch(e){return true}})();
 function slug(s){return String(s||'produto').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')||'produto'}
-const fname=ext=>'oferta-'+st.setor+'-'+slug(st.p[0].nome)+'-'+st.fmt+'.'+ext;
-function big(){const f=FMT[st.fmt],c=document.createElement('canvas');render(c,f.w*f.ex,f.h*f.ex);return c}
+const fname=ext=>(mode==='vaga'?'vaga-'+slug(vt.cargo)+'-'+vt.fmt:'oferta-'+st.setor+'-'+slug(st.p[0].nome)+'-'+st.fmt)+'.'+ext;
+function big(){const f=FMT[curFmt()],c=document.createElement('canvas');(mode==='vaga'?renderVaga:render)(c,f.w*f.ex,f.h*f.ex);return c}
 async function save(blob,name,isImg){
   if(dl){try{await dl.save({filename:name,data:blob});say('Pronto! Arquivo salvo: '+name);return}
     catch(e){const code=e&&e.code;if(code==='declined'){say('Download cancelado.');return}if(code==='rate_limited'){say('Aguarde um instante e tente de novo.');return}}}
