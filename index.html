@@ -379,7 +379,7 @@ function watchPend(){
       const s=document.createElement('span');s.textContent=String(v.nome||'');const b=document.createElement('button');b.type='button';b.textContent='Cancelar';
       b.onclick=async()=>{b.disabled=true;try{await db.doc('fotos/'+d.id).delete();if(assets&&id)await assets.delete(id).catch(()=>{})}catch(e){b.disabled=false}};
       el.append(s,b);g.append(el)})},()=>{clearTimeout(tm);$('pendnote').textContent='Não consegui carregar a lista agora.'})}
-(async()=>{try{if(!(window.claude&&window.claude.use))return;assets=await window.claude.use('assets');if(!assets)return;db=await window.claude.use('db');$('tabs').hidden=false;if(db)watchPend()}catch(e){}})();
+(async()=>{try{return;assets=await window.claude.use('assets');if(!assets)return;db=await window.claude.use('db');$('tabs').hidden=false;if(db)watchPend()}catch(e){}})();
 let bBlob=null,bCut=false;
 $('bf').addEventListener('change',()=>{const f=$('bf').files&&$('bf').files[0];bBlob=f||null;bCut=false;$('bdl').hidden=true;$('bcut').disabled=!f;$('bbox').hidden=!f;if(f)$('bprev').src=URL.createObjectURL(f)});
 $('bcut').addEventListener('click',async()=>{if(!bBlob)return;$('bcut').disabled=true;
